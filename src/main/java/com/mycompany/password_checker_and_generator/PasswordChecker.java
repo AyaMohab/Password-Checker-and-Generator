@@ -7,6 +7,7 @@
         int maxScore = 10;
         String strength = "";
         
+        //Constraints
         if (password.length() < 8){
             strength = "Very Weak";
             return "Strength: " + strength + " | The length of a strong password must be at least 8";
@@ -14,8 +15,20 @@
         if (password.length() > 12){
             return "Too Long! Password length must be between 8 and 12";
         }
+        if (password.length() == countNumbers(password)){
+            strength = "Very Weak";
+            return "Strength: " + strength + " | Can't have all of the password as numbers";
+        }
+        if (password.length() == countSymbols(password)){
+            strength = "Very Weak";
+            return "Strength: " + strength + " | Can't have all of the password as symbols";
+        }
+        if (password.length() == countUppercase(password)){
+            strength = "Very Weak";
+            return "Strength: " + strength + " | Can't have all of the password as uppercase letters";
+        }
         
-        int totalPoints = countUppercase(password) + countLowercase(password) + countNumbers(password) + countSymbols(password);
+        int totalPoints = (countUppercase(password)*6) + (countLowercase(password)*4) + (countNumbers(password)*8) + (countSymbols(password)*10);
         
         //Adding strength points
         if (password.length() > 8){
@@ -58,62 +71,62 @@
         
 }
     public static int countUppercase(String password){
-        int points = 0;
+        int count = 0;
         
         for (int i=0;i<password.length();i++){
             
             char c = password.charAt(i);
             
                     if (c >= 'A' && c <= 'Z'){
-                        points += 6;
+                        count++;
                     }
         }
-        return points;
+        return count;
     }
     
     public static int countLowercase(String password){
-        int points = 0;
+        int count = 0;
         
         for (int i=0;i<password.length();i++){
             
             char c = password.charAt(i);
             
                     if (c >= 'a' && c <= 'z'){
-                        points += 4;
+                        count++;
                     }
         }
-        return points;
+        return count;
     }
     
     public static int countNumbers(String password){
         String numbers = "0123456789";
-        int points = 0;
+        int count = 0;
         
         for (int i = 0; i < password.length(); i++){
             for (int j = 0; j < numbers.length(); j++){
                 char pass = password.charAt(i);
                 char number = numbers.charAt(j);
                 if (pass == number){
-                    points += 8;
+                    count++;
                 }
             }
         }
-        return points;
+        return count;
     }
     
     public static int countSymbols(String password){
         String symbols = "&*^%!#$_.@)(-=+<>?%";
-        int points = 0;
+        int count = 0;
         
         for (int i = 0; i < password.length(); i++){
             for (int j = 0; j < symbols.length(); j++){
                 char pass = password.charAt(i);
                 char symbol = symbols.charAt(j);
                 if (pass == symbol){
-                    points += 10;
+                    count++;
                 }
             }
         }
-        return points;
+        return count;
     }
 }
